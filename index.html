@@ -445,8 +445,9 @@
     let clearImportedArmed = false;
     let clearImportedTimer = null;
 
-    const BASE_FORMATS = ['Lyric Video', 'Karaoke', 'Acoustic Karaoke'];
+    const BASE_FORMATS = ['Lyric Video', 'Karaoke', 'Acoustic Karaoke', 'Setlist 09-25', 'Sax Best', 'Sax Challenging Covers', 'Steely Dan', 'At Johns'];
     const initialFormats = new Set(BASE_FORMATS);
+    RAW_TRACKS.forEach(t => { if (t.format) initialFormats.add(t.format); });
     importedTracks.forEach(t => { if (t.format) initialFormats.add(t.format); });
 
     let state = {
@@ -708,6 +709,7 @@
 
     function getKnownFormats() {
       const set = new Set(BASE_FORMATS);
+      RAW_TRACKS.forEach(t => { if (t.format) set.add(t.format); });
       importedTracks.forEach(t => { if (t.format) set.add(t.format); });
       return Array.from(set);
     }
